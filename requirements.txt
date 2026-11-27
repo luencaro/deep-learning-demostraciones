@@ -1,0 +1,7 @@
+# Para compilar el libro localmente (jupyter-book build --html)
+jupyter-book>=2
+# Solo si se quiere volver a ejecutar el cuaderno del Ejercicio 1
+numpy
+pandas
+matplotlib
+jupyter

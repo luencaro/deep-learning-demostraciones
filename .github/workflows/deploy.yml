@@ -1,0 +1,47 @@
+# Publica el Jupyter Book en GitHub Pages.
+# En Settings > Pages del repositorio, "Source" debe ser "GitHub Actions".
+
+name: Publicar libro en GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  # El sitio se sirve en https://<usuario>.github.io/<repositorio>/
+  BASE_URL: /${{ github.event.repository.name }}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configurar Pages
+        uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+      - name: Instalar Jupyter Book 2
+        run: npm install -g jupyter-book
+      - name: Construir HTML
+        # El cuaderno ya trae sus salidas guardadas; no se re-ejecuta.
+        run: jupyter-book build --html
+      - name: Subir artefacto
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './_build/html'
+      - name: Desplegar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,35 @@
+# Configuración del Jupyter Book (versión 2, basada en MyST)
+version: 1
+project:
+  id: 3002b381-19d5-4128-b61e-72df8b2f1251
+  title: Demostraciones y ejercicios de bonificación de Deep Learning
+  subtitle: Soluciones con detalles implícitos
+  description: Solución de los ejercicios de bonificación de los capítulos de Multilayer Perceptron y Convolutional Neural Networks.
+  authors:
+    - name: Luis Cabarcas
+  github: https://github.com/luencaro/deep-learning-demostraciones
+  license: CC-BY-4.0
+  keywords:
+    - deep learning
+    - backpropagation
+    - redes convolucionales
+  numbering:
+    headings: false
+  toc:
+    - file: index.md
+    - title: Multilayer Perceptron
+      children:
+        - file: ejercicios/01-gradiente-descendente.ipynb
+        - file: ejercicios/02-derivada-sigmoide.md
+        - file: ejercicios/03-paso-mse.md
+    - title: Convolutional Neural Networks
+      children:
+        - file: ejercicios/04-gradientes-convolucion.md
+        - file: ejercicios/05-retropropagacion.md
+        - file: ejercicios/06-campo-receptivo.md
+        - file: ejercicios/07-beneficio-profundidad.md
+site:
+  template: book-theme
+  options:
+    logo_text: Bonificación Deep Learning
+    folders: true
