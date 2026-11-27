@@ -4,3 +4,7 @@ _build/
 __pycache__/
 .venv/
 .DS_Store
+
+# Archivos de trabajo locales
+CLAUDE.md
+.claude/
